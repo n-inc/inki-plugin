@@ -17,7 +17,7 @@ Most work on a piece follows one loop, and the user can enter it at any step:
 4. The note has the fixes the user asked for, and no other changes.
 5. After the user edits the note in Inki, the next write builds on their version.
 
-A request names how far to go. "Put this draft in Inki" ends at step 1. "Check it" ends at step 3 and waits for the user. "Check it and fix the typos" goes through step 4 for the typos only. "I fixed a few things in Inki, keep going" starts at step 5.
+A request names how far to go. "Put this draft in Inki" ends at step 1. When you composed the text yourself ("write chapter 3 into Inki"), the request also covers step 2 and fixing the spelling-and-grammar findings (group mechanics) inside your own text, because those are errors in your draft rather than choices the writer made. The report says how many other findings wait for the writer. "Check it" ends at step 3 and waits for the user. "Check it and fix the typos" goes through step 4 for the typos only. "I fixed a few things in Inki, keep going" starts at step 5.
 
 ## The draft in a note
 
