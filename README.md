@@ -4,7 +4,7 @@
 
 [Inki](https://inki.so) is a writing app for pieces you want to get right: articles, reports, proposals, press releases. You keep each draft as a note. Inki's check reads a note paragraph by paragraph and marks typos, grammar mistakes, and sentences that are hard to read, and you can edit the note in Inki on the web, Mac, iPhone, or Android.
 
-This plugin lets an AI agent such as Claude Code or Codex work on your Inki notes with you. It connects the agent to your Inki account and teaches it a way of working that keeps you in charge of the text:
+This plugin lets an AI agent such as Claude Code, Codex, or Antigravity work on your Inki notes with you. It connects the agent to your Inki account and teaches it a way of working that keeps you in charge of the text:
 
 1. The agent puts a draft from your conversation into an Inki note.
 2. It runs Inki's check on the note.
@@ -41,6 +41,14 @@ codex mcp login inki
 
 Sign in to Inki in the browser window that opens, then start a new Codex session.
 
+### Antigravity
+
+```
+agy plugin install https://github.com/n-inc/inki-plugin
+```
+
+Then run `/plugin`, expand `inki` under Installed, and choose Sign in. Open the URL it shows, sign in to Inki, and click Allow connection. Antigravity's page then shows a code: paste it into Antigravity.
+
 ### Other agents
 
 Steps for ChatGPT, Claude, and Cursor are in Inki's docs: [Use Inki from ChatGPT and Claude](https://docs.inki.so/en/features/connect-ai).
@@ -63,9 +71,9 @@ To disconnect, open Inki and go to Settings › Account › Use Inki from ChatGP
 
 | Path | Purpose |
 | --- | --- |
-| `.mcp.json`, `mcp.json` | The Inki MCP server, `https://inki.so/api/mcp` (Claude Code reads `.mcp.json`, Codex reads `mcp.json`) |
+| `.mcp.json`, `mcp.json`, `mcp_config.json` | The Inki MCP server, `https://inki.so/api/mcp` (Claude Code reads `.mcp.json`, Codex reads `mcp.json`, Antigravity reads `mcp_config.json`) |
 | `skills/inki-notes/SKILL.md` | How the agent drafts, checks, fixes, and continues a note with you |
-| `.claude-plugin/`, `.agents/plugins/`, `plugin.json` | Manifests for Claude Code and Codex |
+| `.claude-plugin/`, `.agents/plugins/`, `plugin.json`, `.antigravity-plugin/` | Manifests for Claude Code, Codex, and Antigravity |
 
 The plugin contains no scripts and stores nothing on your computer beyond the sign-in token your agent keeps for the server.
 

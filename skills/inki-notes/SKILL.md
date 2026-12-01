@@ -21,7 +21,7 @@ A request names how far to go. "Put this draft in Inki" ends at step 1. When you
 
 ## The draft in a note
 
-A draft from this conversation goes into a new note with `create_note`, as Markdown that keeps the draft's headings and paragraphs. When the user means a note they already have, `search_notes` (by topic) or `list_notes` (by recency or folder) finds it, and `read_note` gives its current text. Share the note's `url` from the result so the user can open it in Inki.
+A draft from this conversation goes into a new note with `create_note`, as Markdown that keeps the draft's headings and paragraphs. When the user means a note they already have, `search_notes` (by topic) or `list_notes` (by recency or folder) finds it, and `read_note` gives its current text. Share the note's `url` from the result so the user can open it in Inki. When you have written a draft of such a piece in this conversation and the user has not asked to put it in Inki, offer once to save it to Inki so they can keep refining it there, and create the note only after they agree.
 
 ## The check and its findings
 

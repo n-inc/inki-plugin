@@ -4,7 +4,7 @@
 
 [インキ](https://inki.so) は、仕上げたい文章（記事、報告書、提案書、プレスリリース）を書くためのアプリです。下書きはノートとして置きます。インキのチェックはノートを段落ごとに読み、誤字、文法の誤り、読みにくい文に印を付けます。ノートは Web、Mac、iPhone、Android のインキで直せます。
 
-この plugin を入れると、Claude Code や Codex などの AI エージェントが、あなたのインキのノートを一緒に仕上げます。エージェントをあなたのインキのアカウントにつなぎ、文章の決定権をあなたに残す進め方を教えます。
+この plugin を入れると、Claude Code、Codex、Antigravity などの AI エージェントが、あなたのインキのノートを一緒に仕上げます。エージェントをあなたのインキのアカウントにつなぎ、文章の決定権をあなたに残す進め方を教えます。
 
 1. 会話の中の下書きを、インキのノートに入れる
 2. ノートにインキのチェックをかける
@@ -41,6 +41,14 @@ codex mcp login inki
 
 開いたブラウザでインキにサインインし、Codex の新しいセッションを始めます。
 
+### Antigravity
+
+```
+agy plugin install https://github.com/n-inc/inki-plugin
+```
+
+続けて `/plugin` を開き、Installed の `inki` を開いて Sign in を選びます。出た URL を開いてインキにサインインし、「接続を許可」を押します。Antigravity のページにコードが出るので、それを Antigravity に貼ります。
+
 ### ほかのエージェント
 
 ChatGPT、Claude、Cursor でのつなぎ方は、インキのドキュメントの[ChatGPTやClaudeからインキを使う](https://docs.inki.so/ja/features/connect-ai)にあります。
@@ -63,9 +71,9 @@ ChatGPT、Claude、Cursor でのつなぎ方は、インキのドキュメント
 
 | 場所 | 役目 |
 | --- | --- |
-| `.mcp.json`、`mcp.json` | インキの MCP サーバー `https://inki.so/api/mcp`（Claude Code は `.mcp.json`、Codex は `mcp.json` を読む） |
+| `.mcp.json`、`mcp.json`、`mcp_config.json` | インキの MCP サーバー `https://inki.so/api/mcp`（Claude Code は `.mcp.json`、Codex は `mcp.json`、Antigravity は `mcp_config.json` を読む） |
 | `skills/inki-notes/SKILL.md` | エージェントがあなたとノートを書き、チェックし、直し、続ける進め方 |
-| `.claude-plugin/`、`.agents/plugins/`、`plugin.json` | Claude Code と Codex 向けの設定 |
+| `.claude-plugin/`、`.agents/plugins/`、`plugin.json`、`.antigravity-plugin/` | Claude Code、Codex、Antigravity 向けの設定 |
 
 plugin にはスクリプトが無く、エージェントがサーバーにつなぐためのサインインの情報のほかは、あなたのコンピューターに何も保存しません。
 

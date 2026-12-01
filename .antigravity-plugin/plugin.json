@@ -1,0 +1,21 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "inki",
+  "displayName": "Inki",
+  "version": "1.0.0",
+  "description": "Finish long writing with your AI: it puts your draft in an Inki note, runs Inki's check, fixes only what you choose, and continues from your own edits.",
+  "logo": "assets/logo.png",
+  "suggestedPrompts": [
+    "Put this press release draft in Inki, check it, and fix the typos.",
+    "Check my note about the product launch.",
+    "I edited the draft in Inki. Keep going."
+  ],
+  "author": {
+    "name": "n, Inc.",
+    "url": "https://inki.so"
+  },
+  "homepage": "https://inki.so",
+  "repository": "https://github.com/n-inc/inki-plugin",
+  "license": "MIT",
+  "keywords": ["writing", "notes", "editing", "proofreading"]
+}
