@@ -26,7 +26,7 @@ You need an Inki account. You can create one at [inki.so](https://inki.so).
 
 ```
 /plugin marketplace add n-inc/inki-plugin
-/plugin install inki@inki
+/plugin install inki-writing-editor@inki
 ```
 
 Then run `/mcp`, choose `inki`, and sign in to Inki in the browser window that opens.

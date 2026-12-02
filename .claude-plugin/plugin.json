@@ -1,5 +1,5 @@
 {
-  "name": "inki",
+  "name": "inki-writing-editor",
   "version": "1.0.0",
   "description": "Finish long writing with Claude in an editor built for it: Claude puts your draft in a note, runs a check, fixes only what you choose, and continues from your own edits.",
   "author": {

@@ -26,7 +26,7 @@
 
 ```
 /plugin marketplace add n-inc/inki-plugin
-/plugin install inki@inki
+/plugin install inki-writing-editor@inki
 ```
 
 続けて `/mcp` を開き、`inki` を選んで、開いたブラウザでインキにサインインします。
