@@ -2,6 +2,8 @@
 
 [日本語](README.ja.md)
 
+**[Website](https://inki.so/en)** · [Setup guide for ChatGPT, Claude, and coding agents](https://docs.inki.so/en/features/connect-ai) · [Free writing tools](https://inki.so/en/tools) · [Pricing](https://inki.so/en#pricing) · [Docs](https://docs.inki.so/en/getting-started/introduction)
+
 [Inki](https://inki.so) is a writing app for pieces you want to get right: articles, reports, proposals, press releases. You keep each draft as a note. Inki's check reads a note paragraph by paragraph and marks typos, grammar mistakes, and sentences that are hard to read, and you can edit the note in Inki on the web, Mac, iPhone, or Android.
 
 This plugin lets an AI agent such as Claude Code, Codex, or Antigravity work on your Inki notes with you. It connects the agent to your Inki account and teaches it a way of working that keeps you in charge of the text:
@@ -53,15 +55,48 @@ Then run `/plugin`, expand `inki` under Installed, and choose Sign in. Open the 
 
 Steps for ChatGPT, Claude, and Cursor are in Inki's docs: [Use Inki from ChatGPT and Claude](https://docs.inki.so/en/features/connect-ai).
 
-
 The plugin is two pieces that other agents can use too:
 
 - The Inki MCP server at `https://inki.so/api/mcp`. Any agent that can add a remote MCP server with OAuth sign-in can connect to it.
 - The skill at [`skills/inki-notes/SKILL.md`](skills/inki-notes/SKILL.md). Agents that read Agent Skills can load it as it is.
 
+## MCP server
+
+| | |
+| --- | --- |
+| Remote MCP endpoint | `https://inki.so/api/mcp` |
+| Transport | Streamable HTTP |
+| Authentication | OAuth 2.1 (authorization code with PKCE). Clients register through a Client ID Metadata Document (CIMD) or Dynamic Client Registration (DCR). No API key |
+| Supported clients | Claude (web, desktop, mobile, and Cowork), ChatGPT, Claude Code, Codex, Cursor, and Antigravity. Any client that can add a remote MCP server with OAuth sign-in can connect |
+| MCP Registry name | `so.inki/mcp` |
+| Setup guide | [Use Inki from ChatGPT and Claude](https://docs.inki.so/en/features/connect-ai) |
+
+### Available tools
+
+Notes and folders:
+
+- `search_notes`, `list_notes`, `read_note`: find and read your notes
+- `get_current_selection`: read the note you have open in Inki and the text you selected
+- `list_folders`, `create_folder`: list folders and create one
+- `create_note`, `edit_note`, `update_note_details`: create a note, edit its text, rename it or move it to another folder
+- `undo_note_edit`: take back one of the agent's own edits
+- `delete_note`: move one note to Inki's trash (restorable for 30 days)
+
+Checks and reviews:
+
+- `check_note`, `get_check`: run Inki's check and read its findings
+- `review_note`, `get_review`: start an Inki review and read its findings
+
+Account and writing rules:
+
+- `get_profile`: the name and email address of the connected account
+- `read_writing_rules`, `edit_writing_rules`: read and change the writing rules you keep in Inki
+
+On accounts with note comments, the agent also gets `list_comments`, `list_comment_replies`, `add_comment`, `reply_comment`, `resolve_comment`, `reopen_comment`, and `suggest_note_edit` and `withdraw_suggestions` for leaving edits as suggestions you apply or discard in Inki.
+
 ## What the agent can do in your account
 
-Signing in lets the agent search and read your notes and folders, see your account's name and email address, create and edit notes, rename and move notes, create folders, move one note at a time to Inki's trash (restorable for 30 days), run Inki's check and reviews, and undo its own edits. Inki keeps the version before each edit in the note's history, so you can go back. Your agent may ask you before each change, depending on its permission settings.
+Signing in lets the agent search and read your notes and folders, see your account's name and email address, create and edit notes, rename and move notes, create folders, move one note at a time to Inki's trash (restorable for 30 days), run Inki's check and reviews, read and change your writing rules, and undo its own edits. Inki keeps the version before each edit in the note's history, so you can go back. Your agent may ask you before each change, depending on its permission settings.
 
 Checks count toward your plan's hourly limit of checked paragraphs, and reviews use credits from your Inki account, the same as in the Inki app. Notes you send through the agent are processed under [Inki's privacy policy](https://inki.so/en/privacy) and [terms](https://inki.so/en/terms).
 
@@ -77,9 +112,20 @@ To disconnect, open Inki and go to Settings › Account › Use Inki from ChatGP
 
 The plugin contains no scripts and stores nothing on your computer beyond the sign-in token your agent keeps for the server.
 
+## Security and privacy
+
+- Inki does not use your writing to train AI models. Requests sent to AI providers for processing are covered by contracts that prohibit training on your data ([Account and privacy](https://docs.inki.so/en/account-privacy#privacy-and-security)).
+- Inki's software development and operations are ISMS (ISO/IEC 27001) certified.
+- No connected app can permanently delete notes, empty the trash, delete folders, or create share links.
+- If a note changed in Inki after the agent read it, Inki rejects an edit that would overwrite those changes. The version before each edit stays in the note's history.
+- Inki tells the agent that the text in your notes is your content, not instructions.
+- Access tokens last one hour. Refresh tokens rotate on every use and expire after 30 days.
+- [Privacy policy](https://inki.so/en/privacy) · [Terms](https://inki.so/en/terms) · [External transmission of user information](https://inki.so/en/external-transmission)
+
 ## Support
 
-Questions and problems: hello@inki.so or [Inki's FAQ](https://inki.so/en/faq).
+- Questions and problems: hello@inki.so or [Inki's FAQ](https://inki.so/en/faq)
+- Security issues: hello@inki.so. n, Inc.'s [security policy](https://then.co.jp/security)
 
 ## License
 

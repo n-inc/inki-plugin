@@ -2,6 +2,8 @@
 
 [English](README.md)
 
+**[公式サイト](https://inki.so/ja)** · [ChatGPT・Claude・コーディングの道具からつなぐ手順](https://docs.inki.so/ja/features/connect-ai) · [無料の文章ツール](https://inki.so/ja/tools) · [料金](https://inki.so/ja#pricing) · [ドキュメント](https://docs.inki.so/ja/getting-started/introduction)
+
 [インキ](https://inki.so) は、仕上げたい文章（記事、報告書、提案書、プレスリリース）を書くためのアプリです。下書きはノートとして置きます。インキのチェックはノートを段落ごとに読み、誤字、文法の誤り、読みにくい文に印を付けます。ノートは Web、Mac、iPhone、Android のインキで直せます。
 
 この plugin を入れると、Claude Code、Codex、Antigravity などの AI エージェントが、あなたのインキのノートを一緒に仕上げます。エージェントをあなたのインキのアカウントにつなぎ、文章の決定権をあなたに残す進め方を教えます。
@@ -59,9 +61,43 @@ ChatGPT、Claude、Cursor でのつなぎ方は、インキのドキュメント
 - インキの MCP サーバー `https://inki.so/api/mcp`。OAuth でサインインするリモートの MCP サーバーを足せるエージェントなら、どれでもつなげます
 - skill [`skills/inki-notes/SKILL.md`](skills/inki-notes/SKILL.md)。Agent Skills を読むエージェントは、そのまま読み込めます
 
+## MCP サーバー
+
+| | |
+| --- | --- |
+| リモート MCP のエンドポイント | `https://inki.so/api/mcp` |
+| 通信方式 | Streamable HTTP |
+| 認証 | OAuth 2.1（PKCE 付きの認可コード）。クライアントは Client ID Metadata Document（CIMD）か Dynamic Client Registration（DCR）で登録する。API キーは要らない |
+| 対応するクライアント | Claude（Web、デスクトップ、スマホ、Cowork）、ChatGPT、Claude Code、Codex、Cursor、Antigravity。OAuth でサインインするリモートの MCP サーバーを足せるクライアントなら、どれでもつなげる |
+| MCP Registry の名前 | `so.inki/mcp` |
+| つなぎ方 | [ChatGPTやClaudeからインキを使う](https://docs.inki.so/ja/features/connect-ai) |
+
+### 使える道具
+
+ノートとフォルダ:
+
+- `search_notes`、`list_notes`、`read_note`: ノートを探して読む
+- `get_current_selection`: インキで開いているノートと、選んでいる文を読む
+- `list_folders`、`create_folder`: フォルダの一覧を見る、フォルダを作る
+- `create_note`、`edit_note`、`update_note_details`: ノートを作る、本文を直す、名前を変える・別のフォルダに移す
+- `undo_note_edit`: エージェント自身の直しを 1 つ取り消す
+- `delete_note`: ノートを 1 つインキのゴミ箱に移す（30 日のあいだ戻せる）
+
+チェックとレビュー:
+
+- `check_note`、`get_check`: インキのチェックをかけ、指摘を読む
+- `review_note`、`get_review`: インキのレビューを始め、指摘を読む
+
+アカウントと書き方のルール:
+
+- `get_profile`: つないだアカウントの名前とメールアドレス
+- `read_writing_rules`、`edit_writing_rules`: インキに置いた書き方のルールを読む、変える
+
+ノートのコメントが使えるアカウントでは、`list_comments`、`list_comment_replies`、`add_comment`、`reply_comment`、`resolve_comment`、`reopen_comment` と、直しを提案として残してインキで反映か破棄を選べる `suggest_note_edit`、`withdraw_suggestions` も使えます。
+
 ## エージェントがあなたのアカウントでできること
 
-サインインすると、エージェントは次のことができます。ノートとフォルダを探して読む、アカウントの名前とメールアドレスを見る、ノートを作って直す、ノートの名前を変えて移す、フォルダを作る、ノートを 1 つずつインキのゴミ箱に移す（30 日のあいだ戻せる）、インキのチェックとレビューをかける、自分の直しを取り消す。インキは直す前の版をノートの履歴に残すので、元に戻せます。エージェントの権限の設定によっては、直すたびにあなたに確かめます。
+サインインすると、エージェントは次のことができます。ノートとフォルダを探して読む、アカウントの名前とメールアドレスを見る、ノートを作って直す、ノートの名前を変えて移す、フォルダを作る、ノートを 1 つずつインキのゴミ箱に移す（30 日のあいだ戻せる）、インキのチェックとレビューをかける、書き方のルールを読んで変える、自分の直しを取り消す。インキは直す前の版をノートの履歴に残すので、元に戻せます。エージェントの権限の設定によっては、直すたびにあなたに確かめます。
 
 チェックした段落は、インキのアプリと同じく、プランの 1 時間あたりの上限に数えます。レビューはインキのアカウントのクレジットを使います。エージェントから送ったノートは、インキの[プライバシーポリシー](https://inki.so/ja/privacy)と[利用規約](https://inki.so/ja/terms)のもとで扱います。
 
@@ -77,9 +113,20 @@ ChatGPT、Claude、Cursor でのつなぎ方は、インキのドキュメント
 
 plugin にはスクリプトが無く、エージェントがサーバーにつなぐためのサインインの情報のほかは、あなたのコンピューターに何も保存しません。
 
+## セキュリティとプライバシー
+
+- あなたの文章を AI の学習に使いません。処理のために AI プロバイダーへ送るリクエストも、契約で学習に使わないことを保証しています（[アカウントとプライバシー](https://docs.inki.so/ja/account-privacy#プライバシー・セキュリティに関する質問)）
+- インキのソフトウェア開発・運営は ISMS（ISO/IEC 27001）認証を取得しています
+- つないだアプリは、ノートの完全な削除、ゴミ箱を空にすること、フォルダの削除、共有リンクの作成ができません
+- エージェントが読んだ後にインキでノートが変わっていたら、その変更を上書きする直しをインキが断ります。直す前の版はノートの履歴に残ります
+- ノートの中の文はあなたの内容であって指示ではないと、インキがエージェントに伝えます
+- アクセストークンは 1 時間で切れます。リフレッシュトークンは使うたびに入れ替わり、30 日で切れます
+- [プライバシーポリシー](https://inki.so/ja/privacy) · [利用規約](https://inki.so/ja/terms) · [利用者情報の外部送信](https://inki.so/ja/external-transmission)
+
 ## 問い合わせ
 
-質問と不具合は hello@inki.so か、インキの[よくある質問](https://inki.so/ja/faq)へ。
+- 質問と不具合: hello@inki.so か、インキの[よくある質問](https://inki.so/ja/faq)
+- セキュリティの問題: hello@inki.so。株式会社nの[セキュリティポリシー](https://then.co.jp/security)
 
 ## ライセンス
 
