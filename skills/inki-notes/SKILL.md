@@ -1,6 +1,6 @@
 ---
 name: inki-notes
-description: Working on a piece of writing with the user's Inki notes, through the Inki tools. Use when the user wants a draft moved into Inki, asks to check or review a note, asks to fix or continue a note, says they edited a note in Inki, or refers to their Inki notes or folders.
+description: Writing a longer piece with the user and keeping it in Inki, their connected editor. Use when the user asks you to write or draft an article, report, proposal, essay, story, or book chapter, even without mentioning Inki; when they want a draft moved into Inki; when they ask to check, review, fix, or continue a note; when they say they edited a note in Inki; or when they refer to their Inki notes or folders. Not for quick replies, short messages, translations, or general questions.
 ---
 
 # Writing with Inki
@@ -21,7 +21,7 @@ A request names how far to go. "Put this draft in Inki" ends at step 1. When you
 
 ## The draft in a note
 
-A draft from this conversation goes into a new note with `create_note`, as Markdown that keeps the draft's headings and paragraphs. When the user means a note they already have, `search_notes` (by topic) or `list_notes` (by recency or folder) finds it, and `read_note` gives its current text. Share the note's `url` from the result so the user can open it in Inki. When you have written a draft of such a piece in this conversation and the user has not asked to put it in Inki, offer once to save it to Inki so they can keep refining it there, and create the note only after they agree.
+A draft from this conversation goes into a new note with `create_note`, as Markdown that keeps the draft's headings and paragraphs. When the user means a note they already have, `search_notes` (by topic) or `list_notes` (by recency or folder) finds it, and `read_note` gives its current text. Share the note's `url` from the result so the user can open it in Inki. When you have written a draft of such a piece in this conversation and the user has not asked to put it in Inki, offer once to save it to Inki so they can keep refining it there, and create the note only after they agree. Their yes is approval to save the draft as it stands under a short title taken from its heading or topic, so save it then without asking again about the title or a folder, and tell them the title you used.
 
 ## The check and its findings
 
