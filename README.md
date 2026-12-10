@@ -10,7 +10,7 @@ This plugin lets an AI agent such as Claude Code, Codex, or Antigravity work on 
 
 1. The agent puts a draft from your conversation into an Inki note.
 2. It runs Inki's check on the note.
-3. It shows you the findings in three groups: what to fix, what to leave as it is (with a reason), and what only you can answer, such as a missing number or source. It does not fill those in with a guess.
+3. It shows you the findings in three groups: what to fix, what to leave as it is (with a reason), and what only you can answer, such as who does something or what "this" refers to. It does not fill those in with a guess.
 4. It fixes only what you asked for.
 5. When you have changed the note in Inki yourself, it reads your changes first and keeps them, then continues from your version.
 

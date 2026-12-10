@@ -25,7 +25,8 @@
         "termsOfServiceURL": "https://inki.so/en/terms",
         "composerIcon": "./assets/icon.png",
         "logo": "./assets/icon.png"
-      }
+      },
+      "onboardingSkill": "./skills/inki-onboarding/SKILL.md"
     }
   }
 }

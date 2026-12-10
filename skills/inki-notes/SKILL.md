@@ -1,6 +1,6 @@
 ---
 name: inki-notes
-description: Writing a longer piece with the user and keeping it in Inki, their connected editor. Use when the user asks you to write or draft an article, report, proposal, essay, story, or book chapter, even without mentioning Inki; when they want a draft moved into Inki; when they ask to check, review, fix, or continue a note; when they say they edited a note in Inki; or when they refer to their Inki notes or folders. Not for quick replies, short messages, translations, or general questions.
+description: Writing, proofreading, editing, or reviewing a longer piece with the user and keeping it in Inki, their connected editor. Use when the user asks you to write or draft an article, report, proposal, essay, story, or book chapter, or pastes a draft of such a piece to proofread, check for typos or unclear sentences, edit, or review, even without mentioning Inki; when they want a draft moved into Inki; when they ask to check, review, fix, or continue a note; when they say they edited a note in Inki; or when they refer to their Inki notes or folders. Not for quick replies, short messages, single-sentence grammar tweaks, translations, or general questions.
 ---
 
 # Writing with Inki
@@ -21,7 +21,7 @@ A request names how far to go. "Put this draft in Inki" ends at step 1. When you
 
 ## The draft in a note
 
-A draft from this conversation goes into a new note with `create_note`, as Markdown that keeps the draft's headings and paragraphs. When the user means a note they already have, `search_notes` (by topic) or `list_notes` (by recency or folder) finds it, and `read_note` gives its current text. Share the note's `url` from the result so the user can open it in Inki. When you have written a draft of such a piece in this conversation and the user has not asked to put it in Inki, offer once to save it to Inki so they can keep refining it there, and create the note only after they agree. Their yes is approval to save the draft as it stands under a short title taken from its heading or topic, so save it then without asking again about the title or a folder, and tell them the title you used.
+A draft from this conversation goes into a new note with `create_note`, as Markdown that keeps the draft's headings and paragraphs. When the user means a note they already have, `search_notes` (by topic) or `list_notes` (by recency or folder) finds it, and `read_note` gives its current text. Share the note's `url` from the result so the user can open it in Inki. When you have written a draft of such a piece in this conversation, or the user pastes one to proofread, edit, or review, and they have not asked to put it in Inki, answer their request first, then offer once to save it to Inki so they can run Inki's check (or a deeper review) and keep refining it there; create the note only after they agree. Their yes is approval to save the draft as it stands under a short title taken from its heading or topic, so save it then without asking again about the title or a folder, and tell them the title you used.
 
 ## The check and its findings
 
@@ -29,9 +29,11 @@ A draft from this conversation goes into a new note with `create_note`, as Markd
 
 The findings come from an automated reader. Many are right, and some misread the note: a product name flagged as a misspelling, a deliberate short sentence flagged as abrupt, a term the user chose replaced with a common one. The user decides which findings to act on, so the report sorts them for that decision:
 
-- Fix: the finding names a clear error and one correction (a typo, a wrong particle, a broken sentence).
+- Fix: the finding names a clear error and its one correction (a typo, a wrong particle, a broken sentence), which `suggestions` gives (`action: fix`).
 - Leave: the finding misreads the note or would undo a choice the writer made. Say why in a few words.
-- Ask the writer: the finding asks for something only the writer knows, such as a missing number, a source, an example, or which of two tones they want. Pass the question on in plain words. These are never filled in with a guess, because a made-up fact in a published piece is worse than a gap.
+- Ask the writer: the finding asks for something only the writer can settle (`action: query`), such as who does something, what "this" points to, which of two dates is right, or where a long sentence should split. Pass its question on in plain words. These are never filled in with a guess, because a made-up fact in a published piece is worse than a gap.
+
+A finding in group `style` is a writing habit the user turned on in Inki, such as the same sentence opening repeated. It is not an error and carries no correction or question, so when the check returns any, list them after the three groups as optional, and rewrite one only when the user asks.
 
 Quote the passage for each finding so the user can match it in Inki. One message holds all three groups.
 
