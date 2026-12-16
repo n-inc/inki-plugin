@@ -14,7 +14,8 @@
   "skills": "./skills/",
   "mcpServers": {
     "inki": {
-      "url": "https://inki.so/api/mcp"
+      "url": "https://inki.so/api/mcp",
+      "auth": "oauth"
     }
   }
 }
