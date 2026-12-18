@@ -51,9 +51,18 @@ agy plugin install https://github.com/n-inc/inki-plugin
 
 続けて `/plugin` を開き、Installed の `inki` を開いて Sign in を選びます。出た URL を開いてインキにサインインし、「接続を許可」を押します。Antigravity のページにコードが出るので、それを Antigravity に貼ります。
 
+### OpenClaw
+
+```
+openclaw plugins install @inki/inki
+openclaw mcp login inki
+```
+
+plugin は [ClawHub](https://clawhub.ai/inki/plugins/inki) に出ています。`openclaw mcp login inki` は OpenClaw の Gateway を動かしたまま実行し、出た URL を開いてインキにサインインし、「接続を許可」を押します。入れるときに「requires capability consent」と出て止まったら、`--accept-capabilities` を付けて入れ直します。
+
 ### ほかのエージェント
 
-ChatGPT、Claude、Cursor でのつなぎ方は、インキのドキュメントの[ChatGPTやClaudeからインキを使う](https://docs.inki.so/ja/features/connect-ai)にあります。
+ChatGPT、Claude、Grok、Cursor でのつなぎ方は、インキのドキュメントの[ChatGPTやClaudeからインキを使う](https://docs.inki.so/ja/features/connect-ai)にあります。
 
 
 この plugin は、ほかのエージェントでも使える 2 つの部品でできています。
@@ -68,7 +77,7 @@ ChatGPT、Claude、Cursor でのつなぎ方は、インキのドキュメント
 | リモート MCP のエンドポイント | `https://inki.so/api/mcp` |
 | 通信方式 | Streamable HTTP |
 | 認証 | OAuth 2.1（PKCE 付きの認可コード）。クライアントは Client ID Metadata Document（CIMD）か Dynamic Client Registration（DCR）で登録する。API キーは要らない |
-| 対応するクライアント | Claude（Web、デスクトップ、スマホ、Cowork）、ChatGPT、Claude Code、Codex、Cursor、Antigravity。OAuth でサインインするリモートの MCP サーバーを足せるクライアントなら、どれでもつなげる |
+| 対応するクライアント | Claude（Web、デスクトップ、スマホ、Cowork）、ChatGPT、Grok、Claude Code、Codex、Cursor、Antigravity、OpenClaw。OAuth でサインインするリモートの MCP サーバーを足せるクライアントなら、どれでもつなげる |
 | MCP Registry の名前 | `so.inki/mcp` |
 | つなぎ方 | [ChatGPTやClaudeからインキを使う](https://docs.inki.so/ja/features/connect-ai) |
 

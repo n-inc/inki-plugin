@@ -51,9 +51,18 @@ agy plugin install https://github.com/n-inc/inki-plugin
 
 Then run `/plugin`, expand `inki` under Installed, and choose Sign in. Open the URL it shows, sign in to Inki, and click Allow connection. Antigravity's page then shows a code: paste it into Antigravity.
 
+### OpenClaw
+
+```
+openclaw plugins install @inki/inki
+openclaw mcp login inki
+```
+
+The plugin is listed on [ClawHub](https://clawhub.ai/inki/plugins/inki). Run `openclaw mcp login inki` while the OpenClaw Gateway is running, open the URL it shows, sign in to Inki, and click Allow connection. If the install stops with "requires capability consent", run it again with `--accept-capabilities`.
+
 ### Other agents
 
-Steps for ChatGPT, Claude, and Cursor are in Inki's docs: [Use Inki from ChatGPT and Claude](https://docs.inki.so/en/features/connect-ai).
+Steps for ChatGPT, Claude, Grok, and Cursor are in Inki's docs: [Use Inki from ChatGPT and Claude](https://docs.inki.so/en/features/connect-ai).
 
 The plugin is two pieces that other agents can use too:
 
@@ -67,7 +76,7 @@ The plugin is two pieces that other agents can use too:
 | Remote MCP endpoint | `https://inki.so/api/mcp` |
 | Transport | Streamable HTTP |
 | Authentication | OAuth 2.1 (authorization code with PKCE). Clients register through a Client ID Metadata Document (CIMD) or Dynamic Client Registration (DCR). No API key |
-| Supported clients | Claude (web, desktop, mobile, and Cowork), ChatGPT, Claude Code, Codex, Cursor, and Antigravity. Any client that can add a remote MCP server with OAuth sign-in can connect |
+| Supported clients | Claude (web, desktop, mobile, and Cowork), ChatGPT, Grok, Claude Code, Codex, Cursor, Antigravity, and OpenClaw. Any client that can add a remote MCP server with OAuth sign-in can connect |
 | MCP Registry name | `so.inki/mcp` |
 | Setup guide | [Use Inki from ChatGPT and Claude](https://docs.inki.so/en/features/connect-ai) |
 
