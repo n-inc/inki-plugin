@@ -20,6 +20,18 @@ You can start anywhere in that loop. For example:
 - "Check my note about the product launch."
 - "I edited the draft in Inki. Keep going."
 
+## Which AI writes the findings
+
+The findings of Inki's checks and reviews are not written by your agent. When the agent runs one, Inki sends the text of the note to another AI model, that model writes the findings and the suggested corrections, and your agent shows them to you.
+
+| When | Who runs the AI model |
+| --- | --- |
+| A check (`check_note`, and the check that runs when `create_note` saves a draft) | OpenAI (GPT models) |
+| A review (`review_note`) | Anthropic (Claude models) or OpenAI (GPT models), depending on your Inki plan. The review may also search the web through Parallel Web Systems |
+| Reading a long note with a question (`read_note` with `query`) | Google (Gemini models). It only picks which sections of your note to return and writes no text |
+
+Our contracts with these companies prohibit training AI on your writing. If the companies change, we update this table; [External transmission of user information](https://inki.so/en/external-transmission) lists every company Inki sends data to.
+
 ## Install
 
 You need an Inki account. You can create one at [inki.so](https://inki.so).
