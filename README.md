@@ -125,6 +125,8 @@ To disconnect, open Inki and go to Settings › Account › Use Inki from ChatGP
 
 ## What's in this repository
 
+The `claude-directory` branch holds only the files Claude reads, for Claude's plugin directory. The `main` branch holds everything below.
+
 | Path | Purpose |
 | --- | --- |
 | `.mcp.json`, `mcp.json`, `mcp_config.json` | The Inki MCP server, `https://inki.so/api/mcp` (Claude Code reads `.mcp.json`, Codex reads `mcp.json`, Antigravity reads `mcp_config.json`) |
