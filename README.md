@@ -121,7 +121,7 @@ Signing in lets the agent search and read your notes and folders, see your accou
 
 Checks count toward your plan's hourly limit of checked paragraphs, and reviews use credits from your Inki account, the same as in the Inki app. Notes you send through the agent are processed under [Inki's privacy policy](https://inki.so/en/privacy) and [terms](https://inki.so/en/terms).
 
-To disconnect, open Inki and go to Settings › Account › Use Inki from ChatGPT and Claude.
+To disconnect, open Inki in a desktop browser or the Mac app and go to Settings › Connected apps.
 
 ## What's in this repository
 
