@@ -126,6 +126,8 @@ ChatGPT、Claude、Grok、Cursor でのつなぎ方は、インキのドキュ�
 
 ## この repository にあるもの
 
+`claude-directory` ブランチには、Claude の plugin の一覧のために、Claude が読むファイルだけを置いています。`main` ブランチには次のすべてがあります。
+
 | 場所 | 役目 |
 | --- | --- |
 | `.mcp.json`、`mcp.json`、`mcp_config.json` | インキの MCP サーバー `https://inki.so/api/mcp`（Claude Code は `.mcp.json`、Codex は `mcp.json`、Antigravity は `mcp_config.json` を読む） |
