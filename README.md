@@ -43,7 +43,7 @@ Signing in lets Claude search and read your notes and folders, see your account'
 
 Checks count toward your plan's hourly limit of checked paragraphs, and reviews use credits from your Inki account, the same as in the Inki app.
 
-To disconnect, open Inki and go to Settings › Account › Use Inki from ChatGPT and Claude.
+To disconnect, open Inki in a desktop browser or the Mac app and go to Settings › Connected apps.
 
 ## Privacy and support
 
