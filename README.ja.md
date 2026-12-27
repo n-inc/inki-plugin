@@ -2,7 +2,7 @@
 
 [English](README.md)
 
-[インキ](https://inki.so/ja) は、仕上げたい文章（記事、報告書、提案書、プレスリリース）を書くためのアプリです。下書きはノートとして置きます。インキのチェックはノートを段落ごとに読み、誤字、文法の誤り、読みにくい文に印を付けます。ノートは Web、Mac、iPhone、Android のインキで直せます。
+[Inki（インキ、inki.so）](https://inki.so/ja) は、仕上げたい文章（記事、報告書、提案書、プレスリリース）を書くためのAIドキュメントエディタです。下書きはノートとして置きます。インキのチェックはノートを段落ごとに読み、誤字、文法の誤り、読みにくい文に印を付けます。ノートは Web、Mac、iPhone、Android のインキで直せます。
 
 この plugin を入れると、Claude があなたのインキのノートを一緒に仕上げます。Claude をあなたのインキのアカウントにつなぎ、文章の決定権をあなたに残す進め方を教えます。
 
@@ -49,5 +49,5 @@
 
 インキは、あなたの文章を AI の学習に使いません。Claude を通して送ったノートは、[プライバシーポリシー](https://inki.so/ja/privacy)と[利用規約](https://inki.so/ja/terms)のもとで扱います。インキの開発と運用は ISMS（ISO/IEC 27001）の認証を受けています。
 
-- [つなぐ手順](https://docs.inki.so/ja/features/connect-ai)
+- [つなぐ手順](https://inki.so/docs/ja/features/connect-ai)
 - 質問、困りごと、セキュリティの連絡: hello@inki.so か[よくある質問](https://inki.so/ja/faq)

@@ -2,7 +2,7 @@
 
 [日本語](README.ja.md)
 
-[Inki](https://inki.so/en) is a writing app for pieces you want to get right: articles, reports, proposals, press releases. You keep each draft as a note. Inki's check reads a note paragraph by paragraph and marks typos, grammar mistakes, and sentences that are hard to read, and you can edit the note in Inki on the web, Mac, iPhone, or Android.
+[Inki (inki.so)](https://inki.so/en) is an AI document editor for pieces you want to get right: articles, reports, proposals, press releases. You keep each draft as a note. Inki's check reads a note paragraph by paragraph and marks typos, grammar mistakes, and sentences that are hard to read, and you can edit the note in Inki on the web, Mac, iPhone, or Android.
 
 This plugin lets Claude work on your Inki notes with you. It connects Claude to your Inki account and teaches it a way of working that keeps you in charge of the text:
 
@@ -49,5 +49,5 @@ To disconnect, open Inki in a desktop browser or the Mac app and go to Settings 
 
 Inki does not use your writing to train AI models. Notes you send through Claude are processed under [Inki's privacy policy](https://inki.so/en/privacy) and [terms](https://inki.so/en/terms). Inki's software development and operations are ISMS (ISO/IEC 27001) certified.
 
-- [Setup guide](https://docs.inki.so/en/features/connect-ai)
+- [Setup guide](https://inki.so/docs/en/features/connect-ai)
 - Questions, problems, and security issues: hello@inki.so or [Inki's FAQ](https://inki.so/en/faq)
