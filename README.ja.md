@@ -2,9 +2,9 @@
 
 [English](README.md)
 
-**[公式サイト](https://inki.so/ja)** · [ChatGPT・Claude・コーディングの道具からつなぐ手順](https://docs.inki.so/ja/features/connect-ai) · [無料の文章ツール](https://inki.so/ja/tools) · [料金](https://inki.so/ja#pricing) · [ドキュメント](https://docs.inki.so/ja/getting-started/introduction)
+**[公式サイト](https://inki.so/ja)** · [ChatGPT・Claude・コーディングの道具からつなぐ手順](https://inki.so/docs/ja/features/connect-ai) · [無料の文章ツール](https://inki.so/ja/tools) · [料金](https://inki.so/ja#pricing) · [ドキュメント](https://inki.so/docs/ja/getting-started/introduction)
 
-[インキ](https://inki.so) は、仕上げたい文章（記事、報告書、提案書、プレスリリース）を書くためのアプリです。下書きはノートとして置きます。インキのチェックはノートを段落ごとに読み、誤字、文法の誤り、読みにくい文に印を付けます。ノートは Web、Mac、iPhone、Android のインキで直せます。
+[Inki（インキ、inki.so）](https://inki.so) は、仕上げたい文章（記事、報告書、提案書、プレスリリース）を書くためのAIドキュメントエディタです。下書きはノートとして置きます。インキのチェックはノートを段落ごとに読み、誤字、文法の誤り、読みにくい文に印を付けます。ノートは Web、Mac、iPhone、Android のインキで直せます。
 
 この plugin を入れると、Claude Code、Codex、Antigravity などの AI エージェントが、あなたのインキのノートを一緒に仕上げます。エージェントをあなたのインキのアカウントにつなぎ、文章の決定権をあなたに残す進め方を教えます。
 
@@ -74,7 +74,7 @@ plugin は [ClawHub](https://clawhub.ai/inki/plugins/inki) に出ています。
 
 ### ほかのエージェント
 
-ChatGPT、Claude、Grok、Cursor でのつなぎ方は、インキのドキュメントの[ChatGPTやClaudeからインキを使う](https://docs.inki.so/ja/features/connect-ai)にあります。
+ChatGPT、Claude、Grok、Cursor でのつなぎ方は、インキのドキュメントの[ChatGPTやClaudeからインキを使う](https://inki.so/docs/ja/features/connect-ai)にあります。
 
 
 この plugin は、ほかのエージェントでも使える 2 つの部品でできています。
@@ -91,7 +91,7 @@ ChatGPT、Claude、Grok、Cursor でのつなぎ方は、インキのドキュ�
 | 認証 | OAuth 2.1（PKCE 付きの認可コード）。クライアントは Client ID Metadata Document（CIMD）か Dynamic Client Registration（DCR）で登録する。API キーは要らない |
 | 対応するクライアント | Claude（Web、デスクトップ、スマホ、Cowork）、ChatGPT、Grok、Claude Code、Codex、Cursor、Antigravity、OpenClaw。OAuth でサインインするリモートの MCP サーバーを足せるクライアントなら、どれでもつなげる |
 | MCP Registry の名前 | `so.inki/mcp` |
-| つなぎ方 | [ChatGPTやClaudeからインキを使う](https://docs.inki.so/ja/features/connect-ai) |
+| つなぎ方 | [ChatGPTやClaudeからインキを使う](https://inki.so/docs/ja/features/connect-ai) |
 
 ### 使える道具
 
@@ -138,7 +138,7 @@ plugin にはスクリプトが無く、エージェントがサーバーにつ�
 
 ## セキュリティとプライバシー
 
-- あなたの文章を AI の学習に使いません。処理のために AI プロバイダーへ送るリクエストも、契約で学習に使わないことを保証しています（[アカウントとプライバシー](https://docs.inki.so/ja/account-privacy#プライバシー・セキュリティに関する質問)）
+- あなたの文章を AI の学習に使いません。処理のために AI プロバイダーへ送るリクエストも、契約で学習に使わないことを保証しています（[アカウントとプライバシー](https://inki.so/docs/ja/account-privacy#プライバシー・セキュリティに関する質問)）
 - インキのソフトウェア開発・運営は ISMS（ISO/IEC 27001）認証を取得しています
 - つないだアプリは、ノートの完全な削除、ゴミ箱を空にすること、フォルダの削除、共有リンクの作成ができません
 - エージェントが読んだ後にインキでノートが変わっていたら、その変更を上書きする直しをインキが断ります。直す前の版はノートの履歴に残ります

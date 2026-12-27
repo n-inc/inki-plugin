@@ -2,9 +2,9 @@
 
 [日本語](README.ja.md)
 
-**[Website](https://inki.so/en)** · [Setup guide for ChatGPT, Claude, and coding agents](https://docs.inki.so/en/features/connect-ai) · [Free writing tools](https://inki.so/en/tools) · [Pricing](https://inki.so/en#pricing) · [Docs](https://docs.inki.so/en/getting-started/introduction)
+**[Website](https://inki.so/en)** · [Setup guide for ChatGPT, Claude, and coding agents](https://inki.so/docs/en/features/connect-ai) · [Free writing tools](https://inki.so/en/tools) · [Pricing](https://inki.so/en#pricing) · [Docs](https://inki.so/docs/en/getting-started/introduction)
 
-[Inki](https://inki.so) is a writing app for pieces you want to get right: articles, reports, proposals, press releases. You keep each draft as a note. Inki's check reads a note paragraph by paragraph and marks typos, grammar mistakes, and sentences that are hard to read, and you can edit the note in Inki on the web, Mac, iPhone, or Android.
+[Inki (inki.so)](https://inki.so) is an AI document editor for pieces you want to get right: articles, reports, proposals, press releases. You keep each draft as a note. Inki's check reads a note paragraph by paragraph and marks typos, grammar mistakes, and sentences that are hard to read, and you can edit the note in Inki on the web, Mac, iPhone, or Android.
 
 This plugin lets an AI agent such as Claude Code, Codex, or Antigravity work on your Inki notes with you. It connects the agent to your Inki account and teaches it a way of working that keeps you in charge of the text:
 
@@ -74,7 +74,7 @@ The plugin is listed on [ClawHub](https://clawhub.ai/inki/plugins/inki). Run `op
 
 ### Other agents
 
-Steps for ChatGPT, Claude, Grok, and Cursor are in Inki's docs: [Use Inki from ChatGPT and Claude](https://docs.inki.so/en/features/connect-ai).
+Steps for ChatGPT, Claude, Grok, and Cursor are in Inki's docs: [Use Inki from ChatGPT and Claude](https://inki.so/docs/en/features/connect-ai).
 
 The plugin is two pieces that other agents can use too:
 
@@ -90,7 +90,7 @@ The plugin is two pieces that other agents can use too:
 | Authentication | OAuth 2.1 (authorization code with PKCE). Clients register through a Client ID Metadata Document (CIMD) or Dynamic Client Registration (DCR). No API key |
 | Supported clients | Claude (web, desktop, mobile, and Cowork), ChatGPT, Grok, Claude Code, Codex, Cursor, Antigravity, and OpenClaw. Any client that can add a remote MCP server with OAuth sign-in can connect |
 | MCP Registry name | `so.inki/mcp` |
-| Setup guide | [Use Inki from ChatGPT and Claude](https://docs.inki.so/en/features/connect-ai) |
+| Setup guide | [Use Inki from ChatGPT and Claude](https://inki.so/docs/en/features/connect-ai) |
 
 ### Available tools
 
@@ -137,7 +137,7 @@ The plugin contains no scripts and stores nothing on your computer beyond the si
 
 ## Security and privacy
 
-- Inki does not use your writing to train AI models. Requests sent to AI providers for processing are covered by contracts that prohibit training on your data ([Account and privacy](https://docs.inki.so/en/account-privacy#privacy-and-security)).
+- Inki does not use your writing to train AI models. Requests sent to AI providers for processing are covered by contracts that prohibit training on your data ([Account and privacy](https://inki.so/docs/en/account-privacy#privacy-and-security)).
 - Inki's software development and operations are ISMS (ISO/IEC 27001) certified.
 - No connected app can permanently delete notes, empty the trash, delete folders, or create share links.
 - If a note changed in Inki after the agent read it, Inki rejects an edit that would overwrite those changes. The version before each edit stays in the note's history.
